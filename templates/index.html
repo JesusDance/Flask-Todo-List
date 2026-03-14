@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tasks</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/bootstrap.min.css') }}">
+</head>
+<body class="p-3 mb-2 bg-dark text-white">
+<h1>My daily tasks</h1>
+<form class="row gy-2 gx-3 align-items-center position-static" method="post" action="/app">
+    <div class="input-group mb-3 top-50 start-50 translate-middle" style="width: 800px;">
+        <label for="todo_input" class="input-group-text text-bg-secondary">Task name</label>
+        <input id="todo_input"
+               class="form-control"
+               type="text"
+               name="title"
+               placeholder="Enter your task..." >
+        <br />
+         <button class="btn btn-primary"
+                 type="submit">Add task</button>
+    </div>
+
+<section class="rounded p-3 container position-absolute start-50 translate-middle-x h4 bg-black"
+         style="width: 500px; top: 20%;">
+{% for message in get_flashed_messages() %}
+    <p class="text-warning h6">{{ message }}</p>
+{% endfor %}
+{% if all_is_completed %}
+    <p class="text-success">Great, you've done all the tasks!</p>
+{% endif %}
+
+{% for todo in todo_list %}
+    <div class="border rounded p-2">
+        <div>
+            <p>{{ todo.id }}-{{ todo.title }}</p>
+            {% if todo.completed %}
+                <span>Task done</span>
+            {% else %}
+                <span>Task not done</span>
+            {% endif %}
+        </div>
+        <div>
+            <a href="/update/{{ todo.id }}" style="width: 220px;"
+               class="link-success link-underline-opacity-0 h6 border rounded-2 p-1">Update</a>
+            <a href="/delete/{{ todo.id }}" style="width: 220px;"
+               class="link-danger link-underline-opacity-0 h6 border rounded-2 p-1">Delete</a>
+        </div>
+    </div>
+{% endfor %}
+</section>
+</form>
+</body>
+</html>
